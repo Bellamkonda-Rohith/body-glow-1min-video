@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0a1128; color: #f8fafc; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    .a2-bp {
+      position: absolute; inset: 0;
+      background-color: #0a1128;
+      background-image: linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 60px 60px;
+      display: grid; grid-template-columns: 0.95fr 1.05fr; padding: 90px 130px 140px; align-items: center; gap: 60px;
+    }
+    .a2-kicker { font-size: 30px; font-weight: 900; letter-spacing: 0.18em; color: #ffd700; margin-bottom: 14px; }
+    .a2-title { font-size: 92px; font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; margin-bottom: 24px; }
+    .a2-stats { display: flex; flex-direction: column; gap: 18px; }
+    .a2-stat { padding: 20px 30px; border: 2px solid #38bdf8; border-radius: 16px; background: rgba(15, 23, 42, 0.78); font-size: 32px; font-weight: 800; }
+    .a2-graph { background: rgba(15, 23, 42, 0.88); border: 3px solid #ffd700; border-radius: 24px; padding: 40px; }
+    .a2-glabel { font-size: 28px; font-weight: 800; color: #ffd700; margin-bottom: 18px; }
+  </style>
+
+  <div id="root" data-composition-id="act-2" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="a2-bp" class="a2-bp">
+      <div>
+        <div class="a2-kicker">01 // FAT LOSS BLUEPRINT</div>
+        <div class="a2-title">BURN FAT.<br />NOT ENERGY.</div>
+        <div class="a2-stats">
+          <div id="a2-s1" class="a2-stat">−400 kcal Modest Deficit</div>
+          <div id="a2-s2" class="a2-stat">10,000 Daily Steps (NEAT)</div>
+          <div id="a2-s3" class="a2-stat">8 Hours Deep Sleep (Low Cortisol)</div>
+        </div>
+      </div>
+      <div class="a2-graph">
+        <div class="a2-glabel">METABOLIC CURVE &amp; FAT OXIDATION</div>
+        <svg width="720" height="360" viewBox="0 0 720 360" fill="none">
+          <path d="M40 310 L680 310 M40 40 L40 310" stroke="#38bdf8" stroke-width="3" />
+          <path id="a2-line" d="M40 280 C 180 270, 240 120, 380 140 C 510 160, 560 55, 670 45" stroke="#ffd700" stroke-width="8" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000" />
+          <circle id="a2-dot" cx="670" cy="45" r="14" fill="#ffd700" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a2-bp", { x: 1920 }, { x: 0, duration: 0.34, ease: "power4.out" }, 0)
+      .fromTo("#a2-s1", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 0.8)
+      .fromTo("#a2-s2", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 2.1)
+      .fromTo("#a2-s3", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 3.4)
+      .fromTo("#a2-line", { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 2.2, ease: "power2.out" }, 1.2)
+      .fromTo("#a2-dot", { scale: 0, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 3.3)
+      .fromTo("#a2-bp", { y: 0 }, { y: -1080, duration: 0.32, ease: "power4.in", immediateRender: false }, 11.68);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["act-2"] = tl;
+  </script>
+</template>

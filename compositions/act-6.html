@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #d84a26; color: #f7f3e9; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    .a6-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 30px; padding: 0 120px 60px; }
+    .a6-kicker { font-size: 32px; font-weight: 900; letter-spacing: 0.22em; color: #ffc107; }
+    .a6-title { font-size: 118px; font-weight: 900; line-height: 0.98; letter-spacing: -0.04em; }
+    .a6-pill { padding: 20px 54px; border-radius: 999px; background: #14213d; color: #f7f3e9; font-size: 38px; font-weight: 900; }
+  </style>
+
+  <div id="root" data-composition-id="act-6" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="a6-wrap" class="a6-wrap">
+      <div class="a6-kicker">4 PILLARS • 1 DAILY LOOP</div>
+      <div id="a6-title" class="a6-title">SAVE THIS.<br />START TODAY.</div>
+      <div id="a6-pill" class="a6-pill">CONSISTENCY WINS</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a6-wrap", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.36, ease: "power4.inOut" }, 0)
+      .fromTo("#a6-title", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.4)" }, 0.3)
+      .fromTo("#a6-pill", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.85);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["act-6"] = tl;
+  </script>
+</template>

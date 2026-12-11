@@ -1,0 +1,55 @@
+name: Render 1-Min Body & Glow Video
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate expressive Gemini TTS voiceover
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate-audio.mjs
+
+      - name: Download royalty-free Mixkit music track (runtime only)
+        run: |
+          curl -fsSL "https://assets.mixkit.co/music/1168/1168.mp3" -o assets/music.mp3 || \
+          curl -fsSL "https://assets.mixkit.co/music/130/130.mp3" -o assets/music.mp3
+
+      - name: Ensure HyperFrames browser
+        run: npx --yes hyperframes browser ensure
+
+      - name: Check HyperFrames composition
+        run: npx --yes hyperframes check --json
+
+      - name: Render 60s MP4 in cloud
+        run: npx --yes hyperframes render --output out/body-glow-1min.mp4
+
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: body-glow-1min-video
+          path: out/body-glow-1min.mp4
+          retention-days: 14

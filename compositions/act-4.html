@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #f8fafc; color: #0f172a; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    .a4-wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 0.9fr 1.1fr; padding: 90px 130px 140px; align-items: center; gap: 60px; }
+    .a4-kicker { font-size: 30px; font-weight: 900; letter-spacing: 0.16em; color: #2b60ec; margin-bottom: 14px; }
+    .a4-title { font-size: 90px; font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 24px; }
+    .a4-sub { font-size: 34px; font-weight: 600; color: #475569; line-height: 1.4; }
+    .a4-ui { background: #ffffff; border: 3px solid #cbd5e1; border-radius: 28px; padding: 40px; box-shadow: 0 28px 60px rgba(43, 96, 236, 0.14); display: flex; flex-direction: column; gap: 24px; }
+    .a4-row { display: flex; align-items: center; justify-content: space-between; padding: 24px 30px; border-radius: 18px; background: #f1f5f9; font-size: 34px; font-weight: 800; }
+    .a4-toggle { width: 84px; height: 44px; border-radius: 999px; background: #2b60ec; padding: 5px; display: flex; justify-content: flex-end; }
+    .a4-knob { width: 34px; height: 34px; border-radius: 999px; background: #ffffff; }
+  </style>
+
+  <div id="root" data-composition-id="act-4" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="a4-wrap" class="a4-wrap">
+      <div>
+        <div class="a4-kicker">03 // CLEAR GLOWING SKIN</div>
+        <div class="a4-title">RADIANCE<br />FROM WITHIN.</div>
+        <div class="a4-sub">Stop collagen glycation, hydrate daily, and shield your barrier with SPF.</div>
+      </div>
+      <div class="a4-ui">
+        <div id="a4-r1" class="a4-row">
+          <span>Cut Refined Sugar</span>
+          <div class="a4-toggle"><div class="a4-knob"></div></div>
+        </div>
+        <div id="a4-r2" class="a4-row">
+          <span>2.5L Water + Electrolytes</span>
+          <div class="a4-toggle"><div class="a4-knob"></div></div>
+        </div>
+        <div id="a4-r3" class="a4-row">
+          <span>Broad-Spectrum SPF 50+</span>
+          <div class="a4-toggle"><div class="a4-knob"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a4-wrap", { x: 1920 }, { x: 0, duration: 0.34, ease: "power4.out" }, 0)
+      .fromTo("#a4-r1", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 1.2)
+      .fromTo("#a4-r2", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 2.6)
+      .fromTo("#a4-r3", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 4.0)
+      .fromTo("#a4-wrap", { y: 0 }, { y: -1080, duration: 0.32, ease: "power4.in", immediateRender: false }, 12.68);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["act-4"] = tl;
+  </script>
+</template>

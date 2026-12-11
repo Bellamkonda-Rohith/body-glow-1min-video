@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, system-ui, sans-serif; }
+    .cap-wrap { position: absolute; left: 0; right: 0; bottom: 52px; display: flex; justify-content: center; }
+    .cap-pill {
+      position: absolute; bottom: 0; padding: 14px 34px; border-radius: 999px;
+      background: rgba(10, 17, 40, 0.92); border: 2px solid rgba(255, 215, 0, 0.75);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      font-size: 34px; font-weight: 800; color: #f8fafc; white-space: nowrap;
+    }
+    .hi { color: #ffd700; }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div class="cap-wrap">
+      <div id="c1" class="cap-pill">Stop buying 10 supplements — <span class="hi">your body runs on 1 system.</span></div>
+      <div id="c2" class="cap-pill">01. <span class="hi">Fat Loss:</span> modest deficit, 10k steps &amp; 8h deep sleep.</div>
+      <div id="c3" class="cap-pill">02. <span class="hi">Lean Muscle:</span> progressive overload + 1.6g/kg protein.</div>
+      <div id="c4" class="cap-pill">Muscle grows during <span class="hi">recovery,</span> not just lifting.</div>
+      <div id="c5" class="cap-pill">03. <span class="hi">Glowing Skin:</span> cut sugar, 2.5L water &amp; daily SPF.</div>
+      <div id="c6" class="cap-pill">04. <span class="hi">Stronger Hair:</span> iron, zinc, blood flow &amp; low stress.</div>
+      <div id="c7" class="cap-pill">4 Pillars. 1 Daily System. <span class="hi">Start today.</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = [
+      ["#c1", 0.35, 6.8],
+      ["#c2", 7.1, 18.7],
+      ["#c3", 19.0, 26.5],
+      ["#c4", 26.7, 31.8],
+      ["#c5", 32.1, 44.7],
+      ["#c6", 45.0, 53.7],
+      ["#c7", 54.0, 59.5]
+    ];
+    for (const [sel, s, e] of cues) {
+      tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, s)
+        .fromTo(sel, { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.12, ease: "power2.in", immediateRender: false }, e - 0.12);
+    }
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
